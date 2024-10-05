@@ -4,7 +4,7 @@
 const WIN_Z = 0;  // default graphics window z coord in world space
 const WIN_LEFT = 0; const WIN_RIGHT = 1;  // default left and right x coords in world space
 const WIN_BOTTOM = 0; const WIN_TOP = 1;  // default top and bottom y coords in world space
-const INPUT_TRIANGLES_URL = "https://pages.github.ncsu.edu/cgclass/exercise5/triangles.json"; // triangles file loc
+const INPUT_TRIANGLES_URL = "triangles.json"; // triangles file loc
 const INPUT_ELLIPSOIDS_URL = "https://pages.github.ncsu.edu/cgclass/exercise5/ellipsoids.json"; // ellipsoids file loc
 var Eye = new vec4.fromValues(0.5,0.5,-0.5,1.0); // default eye position in world space
 
@@ -185,14 +185,29 @@ function renderTriangles() {
     var setCenter = vec3.fromValues(.25,.75,0);  // center coords of tri set 
     mat4.fromTranslation(inputTriangles[0].mMatrix,vec3.negate(vec3.create(),setCenter)); // translate to origin
     mat4.multiply(inputTriangles[0].mMatrix,
-                  mat4.fromRotation(mat4.create(),Math.PI/2,vec3.fromValues(0,0,1)),
+                  mat4.fromRotation(mat4.create(),3*Math.PI/4,vec3.fromValues(0,0,1)),
                   inputTriangles[0].mMatrix); // rotate 90 degs
+    setCenter = vec3.fromValues(-0.75,-0.25,0);  
     mat4.multiply(inputTriangles[0].mMatrix,
                   mat4.fromTranslation(mat4.create(),setCenter),
                   inputTriangles[0].mMatrix); // move back to center
         
     // define the modeling matrix for the second set
     inputTriangles[1].mMatrix = mat4.create();
+    var setCenter = vec3.fromValues(.25,.75,0);
+    mat4.fromTranslation(inputTriangles[1].mMatrix,vec3.negate(vec3.create(),setCenter));
+    mat4.multiply(inputTriangles[1].mMatrix,
+        mat4.fromRotation(mat4.create(),Math.PI/4,vec3.fromValues(0,0,1)),
+        inputTriangles[1].mMatrix); // rotate 90 degs
+    mat4.multiply(inputTriangles[1].mMatrix,
+        mat4.fromScaling(mat4.create(), vec3.fromValues(2, 2, 1)),
+        inputTriangles[1].mMatrix); // scale by 2
+    setCenter = vec3.fromValues(-0.85,0.25,0);  
+    mat4.multiply(inputTriangles[1].mMatrix,
+                    mat4.fromTranslation(mat4.create(),setCenter),
+                    inputTriangles[1].mMatrix); // move back to center
+
+
     
     for (var whichTriSet=0; whichTriSet<numTriangleSets; whichTriSet++) { 
         
